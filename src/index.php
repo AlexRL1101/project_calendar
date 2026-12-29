@@ -144,7 +144,7 @@ $idusuario = $_SESSION['idusuario'];
                                 <div class="form-group mb-2">
                                     <label for="dpto" class="control-label">Departamento</label>
                                     <input type="text" class="form-control form-control-sm rounded-0" name="dpto"
-                                        id="dpto" required>
+                                        id="dpto" required value="CEO" readonly>
                                 </div>
                             </form>
                         </div>

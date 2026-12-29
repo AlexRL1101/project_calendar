@@ -21,11 +21,11 @@ class Events
 
 		if ($durante_tiempo)
 			foreach ($fechas_guarda as $key => $value) {
-				$sql = "INSERT INTO eventos (title,description,start_datetime,end_datetime,color,idusuario,dpto, fecha_notifica, tiempo_notifica,formato_notifica) VALUES ('$title','$description','$value[0]','$value[1]','$color','$idusuario','$dpto','$value[2]','$otra_tiempo_notifica', '$notifica_antes')";
+				$sql = "INSERT INTO eventos (title,description,start_datetime,end_datetime,color,idusuario,dpto, fecha_notifica, tiempo_notifica,formato_notifica) VALUES ('$title','$description','$value[0]','$value[1]','$color','$idusuario','CEO','$value[2]','$otra_tiempo_notifica', '$notifica_antes')";
 			     ejecutarConsulta($sql) or $res = false;
 			}
 		else {
-			$sql = "INSERT INTO eventos (title,description,start_datetime,end_datetime,color,idusuario,dpto, fecha_notifica,tiempo_notifica,formato_notifica) VALUES ('$title','$description','$start_datetime','$end_datetime','$color','$idusuario','$dpto', '$fecha_notifica','$otra_tiempo_notifica', '$notifica_antes')";
+			$sql = "INSERT INTO eventos (title,description,start_datetime,end_datetime,color,idusuario,dpto, fecha_notifica,tiempo_notifica,formato_notifica) VALUES ('$title','$description','$start_datetime','$end_datetime','$color','$idusuario','CEO', '$fecha_notifica','$otra_tiempo_notifica', '$notifica_antes')";
 			ejecutarConsulta($sql) or $res = false;
 		}
 
@@ -37,7 +37,7 @@ class Events
 	{
 		$res = true;
 
-		$sql = "UPDATE eventos SET title = '$title', description = '$description', start_datetime = '$start_datetime', end_datetime = '$end_datetime', color = '$color', dpto = '$dpto', tiempo_notifica='$otra_tiempo_notifica', formato_notifica='$notifica_antes',fecha_notifica='$fecha_notifica' where id = '$id';";
+		$sql = "UPDATE eventos SET title = '$title', description = '$description', start_datetime = '$start_datetime', end_datetime = '$end_datetime', color = '$color', dpto = 'CEO', tiempo_notifica='$otra_tiempo_notifica', formato_notifica='$notifica_antes',fecha_notifica='$fecha_notifica' where id = '$id';";
 		ejecutarConsulta($sql) or $res = false;
 
 		return $res;
